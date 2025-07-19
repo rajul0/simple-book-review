@@ -4,12 +4,12 @@ import { Book } from '@core/models/book.model';
 import { BookService } from '@core/services/book.service';
 
 @Component({
-  selector: 'app-add-item',
+  selector: 'app-add-book',
   imports: [FormsModule],
-  templateUrl: './add-item.component.html',
-  styleUrl: './add-item.component.css',
+  templateUrl: './add-book.component.html',
+  styleUrl: './add-book.component.css',
 })
-export class AddItemComponent {
+export class AddBookComponent {
   books: Book[] = [];
   newBook: Partial<Book> = {
     name: '',
