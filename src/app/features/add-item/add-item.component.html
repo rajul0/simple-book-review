@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="card p-4 shadow-sm">
+    <div class="card-header bg-white border-bottom-0">
+      <h5 class="mb-0">New Book</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="addBook()" #bookForm="ngForm">
+        <div class="mb-3 row align-items-center">
+          <label for="bookName" class="col-sm-2 col-form-label">Name :</label>
+          <div class="col-sm-10">
+            <input
+              type="text"
+              class="form-control"
+              id="bookName"
+              placeholder="Enter book name"
+              required
+              [(ngModel)]="newBook.name"
+              name="name"
+            />
+          </div>
+        </div>
+        <div class="mb-3 row align-items-center">
+          <label for="bookYear" class="col-sm-2 col-form-label">Year :</label>
+          <div class="col-sm-10">
+            <input
+              type="number"
+              class="form-control"
+              id="bookYear"
+              placeholder="Enter publication year"
+              required
+              [(ngModel)]="newBook.year"
+              name="year"
+            />
+          </div>
+        </div>
+        <div class="text-end">
+          <button
+            type="submit"
+            class="btn btn-secondary px-4"
+            [disabled]="bookForm.invalid"
+          >
+            Add
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

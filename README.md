@@ -1,59 +1,44 @@
-# BooksReview
+# 📚 Books Review App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.12.
+A simple Angular application for reviewing and managing books.
 
-## Development server
+---
 
-To start a local development server, run:
+## ⚙️ Features
+
+- ✅ Built with Angular v19 and TypeScript 5.8
+- 🗂️ Modular project structure for clean and scalable code organization
+- 📚 Add and review books, with support for viewing and exporting data to JSON
+- ⭐ Submit reviews with 1–5 star ratings
+- 📦 State management using BehaviorSubject for reactive updates
+- 🖼️ Responsive UI built with Angular Material and Bootstrap
+- 📁 Export book and review data (excluding image and id) as .json files
+- 🔁 Supports two-way data binding for real-time input and UI synchronization
+
+---
+
+## 📦 Installation
+
+1. **Install Dependencies**
+
+```bash
+npm install
+```
+
+🚀 Running the App
+🔹 Run Angular in Development Mode
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+This runs the Angular application in development mode at http://localhost:4200.
 
-## Code scaffolding
+## 📁 Project Structure
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+src/app/core – Contains static data, TypeScript models (interfaces), and global/shared services.
+src/app/features – Hosts feature modules such as Add Book, Review Book, and Home.
 
-```bash
-ng generate component component-name
-```
+Angular version used: 19.2.15
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Typescript version used: 5.8.2
