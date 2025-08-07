@@ -8,34 +8,36 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class BookService {
-  private books: Book[] = DEFAULT_BOOKS.map((book) => ({
-    ...book,
-    reviews: [],
-  }));
+  private books = new BehaviorSubject<Book[]>(
+    DEFAULT_BOOKS.map((book) => ({
+      ...book,
+      reviews: [],
+    }))
+  );
+  books$ = this.books.asObservable();
+
   private selectedBookSubject = new BehaviorSubject<Book | null>(null);
   selectedBook$ = this.selectedBookSubject.asObservable();
 
   getBooks(): Book[] {
-    return this.books;
+    return this.books.value;
   }
 
   addBook(book: Book) {
-    this.books.unshift(book);
+    const updated = [book, ...this.books.value];
+    this.books.next(updated);
   }
 
   saveReview(bookId: string, reviews: Review[]): void {
-    const book = this.books.find((b) => b.id === bookId);
-    if (book) {
-      book.reviews = reviews;
-    }
+    const updatedBooks = this.books.value.map((book) =>
+      book.id === bookId ? { ...book, reviews } : book
+    );
+    this.books.next(updatedBooks);
   }
+
   setSelectedBook(book: Book): void {
     const current = this.selectedBookSubject.value;
-
-    if (current?.id === book.id) {
-      this.selectedBookSubject.next(null);
-    } else {
-      this.selectedBookSubject.next(book);
-    }
+    const isSame = current?.id === book.id;
+    this.selectedBookSubject.next(isSame ? null : book);
   }
 }

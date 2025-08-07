@@ -35,7 +35,11 @@ export class ReviewBookComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.books = this.bookService.getBooks();
+    this.bookService.books$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((books) => {
+        this.books = books;
+      });
 
     this.bookService.selectedBook$
       .pipe(takeUntil(this.destroy$))
